@@ -1,6 +1,6 @@
 # Claude Dusk Theme
 
-![The dusk theme in the Claude desktop app: a rose-to-plum sky with faint stars behind the conversation](docs/preview.svg)
+![The dusk theme in the Claude desktop app: a rose-to-plum sky with faint stars behind the conversation](docs/screenshot.png)
 
 A look for the Claude desktop app, based on the dusk phase of [circadian-ui](https://circadian.shiftbloom.studio): plum surfaces, warm cream text and an orange accent, over a dusk sky that fades from rose to deep plum, with faint, slowly twinkling stars.
 
