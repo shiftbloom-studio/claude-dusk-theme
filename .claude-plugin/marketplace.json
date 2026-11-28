@@ -1,0 +1,5 @@
+{
+  "name": "claude-dusk-theme",
+  "owner": { "name": "shiftbloom studio" },
+  "plugins": [{ "name": "dusk-bloom", "source": "./" }]
+}
