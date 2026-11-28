@@ -31,6 +31,8 @@ In the desktop app, where `/plugin` does not run: click + next to the prompt box
 
 The look applies when a session starts.
 
+> **Where you see it:** the sky appears once a session runs, so send a first message in a new local session. The new-session screen, older chats you have not reopened and cloud sessions keep the app's own look; an older local chat gets the sky again as soon as you send something in it.
+
 ## Customize
 
 Everything lives in [`hooks/register.tsx`](hooks/register.tsx): the palette passed to `makeColors`, the sky gradient and stars in `SKY`, and the panel glass in `LOOK`.
