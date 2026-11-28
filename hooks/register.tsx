@@ -32,28 +32,35 @@ function stars(count: number): string {
     seed = (seed * 16807) % 2147483647
     return seed / 2147483647
   }
-  let out = ''
+  // Five groups that twinkle together: five animations instead of one per star,
+  // light enough that the app keeps the scene moving.
+  const groups: string[] = ['', '', '', '', '']
 
   for (let i = 0; i < count; i++) {
     const x = (rand() * 200).toFixed(1)
     const y = (rand() * 60).toFixed(1)
     const r = (0.05 + rand() * 0.08).toFixed(2)
-    const o = (0.25 + rand() * 0.5).toFixed(2)
-    const pace = ['s1', 's2', 's3'][Math.floor(rand() * 3)]
-    const delay = (rand() * -11).toFixed(1)
-    out += `<circle class="${pace}" style="animation-delay:${delay}s" cx="${x}" cy="${y}" r="${r}" fill="#fdf0e2" fill-opacity="${o}"/>`
+    const o = (0.3 + rand() * 0.55).toFixed(2)
+    groups[i % 5] += `<circle cx="${x}" cy="${y}" r="${r}" fill="#fdf0e2" fill-opacity="${o}"/>`
   }
 
-  return out
+  return groups.map((stars, i) => `<g class="tw t${i}">${stars}</g>`).join('')
 }
 
-// A slow, faint twinkle: each star dims to under half and back over 6 to 11 seconds,
-// far below anything that reads as flashing. With reduced motion they rest at full.
-const TWINKLE = `<style>
-  @keyframes twinkle { 0%, 100% { opacity: 1 } 50% { opacity: 0.45 } }
-  circle { animation: twinkle 6s ease-in-out infinite }
-  .s2 { animation-duration: 8.5s }
-  .s3 { animation-duration: 11s }
+// On session start the sky fades in, then the stars. After that each group of
+// stars dims to under a third and back over 5 to 9 seconds, far below anything
+// that reads as flashing. With reduced motion the app takes the animation out and
+// everything rests at full, the finished look.
+const MOTION = `<style>
+  @keyframes rise { from { opacity: 0 } to { opacity: 1 } }
+  @keyframes twinkle { 0%, 100% { opacity: 1 } 50% { opacity: 0.3 } }
+  .sky { animation: rise 1.6s ease-out backwards }
+  .stars { animation: rise 2.4s ease-out 1.4s backwards }
+  .tw { animation: twinkle 5s ease-in-out infinite }
+  .t1 { animation-duration: 6.5s; animation-delay: -2s }
+  .t2 { animation-duration: 8s; animation-delay: -5s }
+  .t3 { animation-duration: 5.5s; animation-delay: -3.5s }
+  .t4 { animation-duration: 9s; animation-delay: -1s }
 </style>`
 
 // The dusk sky of the circadian-ui demo page, turned over: a warm glow at the top
@@ -69,9 +76,9 @@ const SKY = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100" prese
       <stop offset="1" stop-color="${PAGE}"/>
     </linearGradient>
   </defs>
-  ${TWINKLE}
-  <rect width="200" height="100" fill="url(#sky)"/>
-  ${stars(260)}
+  ${MOTION}
+  <rect class="sky" width="200" height="100" fill="url(#sky)"/>
+  <g class="stars">${stars(260)}</g>
 </svg>`
 
 // The panels, the sidebar among them, are frosted glass veiled in the page color.
